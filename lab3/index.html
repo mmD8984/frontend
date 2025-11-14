@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        table{margin: auto}
+        tr{}
+        td{
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <table id="game" border="1">
+    </table>
+    <script>
+        var game = {list:[],way:0};
+        $(document).ready(function () {
+            for(let i=0;i<20;i++){
+                var tr=$('<tr>');
+                for(let j=0;j<20;j++){
+                    var td=$('<td>');
+                    td.addClass(i+'-'+j);
+                    tr.append(td);
+                }
+                $('#game').append(tr);
+            }
+            var i=parseInt(Math.random()*20);
+            var j=parseInt(Math.random()*20);
+            game.list.push({i:i,j:j})
+            $('-'+i+'-'+j).addClass('blue');
+        })
+        setInterval(function (){
+            for(const d of game.list){
+                $('.'+d.i+'-'+d.j).removeClass('blue');
+            }
+            switch (game.way){
+                case 0:
+                    for(const d of game.list){
+                        d.i--;
+                        if(d.i<0) d.i=19;
+                    }
+                    break;
+                case 1:
+                    for(const d of game.list){
+                        d.j++;
+                        if(d.j>19) d.j=0;
+                    }
+                    break;
+                case 2:
+                    for(const d of game.list){
+                        d.i++;
+                        if(d.i>19) d.i=0;
+                    }
+                    break;
+                case 3:
+                    for(const d of game.list){
+                        d.j--;
+                        if(d.j<0) d.j=19;
+                    }
+                    break;
+
+            }
+            for(constd of game.list){
+                $('-'+d.i+'-'+d.j).removeClass('blue');
+            }
+        },500);
+        $('body').onkeypress(function (event){
+            console.log(event.keyCode);
+            switch (event.keyCode){
+            }
+        })
+    </script>
+</body>
+</html>

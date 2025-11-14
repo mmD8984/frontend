@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pikachu Game 1</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        table {
+            margin: auto;
+            border-collapse: collapse;
+        }
+        td{
+            width: 25px;
+            height: 25px;
+            border: 1px solid black;
+            text-align: center;
+            cursor: pointer;
+        }
+        td.selected{
+            background-color: yellow;
+        }
+        td.hidden{
+            background-color: white;
+            color: white;
+            border: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+<h3 style="text-align:center">Game Pikachu</h3>
+<table id="game"></table>
+</body>
+<script>
+    $(document).ready(function(){
+        const cols=8;
+        const rows=8;
+        let board=[];
+        // tạo mảng--------1
+        for(let i=0;i<rows+2;i++){
+            board[i]=[];
+            for(let j=0;j<cols+2;j++){
+                board[i][j]=0;
+            }
+        }
+        // tạo giá trị ngẫu nhiên--------2
+        const total=rows*cols;
+        const values=[];
+        let v=1;
+        while (values.length<total){
+            values.push(v);
+            values.push(v);
+            v++;
+            if(v>10) v=1;
+        }
+        values.length = total;
+        values.sort(() => Math.random() - 0.5);
+        // gán vào board--------3
+        let idx=0;
+        for(let i=1;i<=rows;i++){
+            for(let j=1;j<=cols;j++){
+                board[i][j]=values[idx++];
+            }
+        }
+        // hiển thị bảng có giá trị----4
+        for(let i=1;i<=rows;i++){
+            var tr=$('<tr>');
+            for(let j=1;j<=cols;j++){
+                var td=$('<td>');
+                td.attr('data-i', i).attr('data-j', j).text(board[i][j]);
+                tr.append(td);
+            }
+            $('#game').append(tr);
+        }
+        // checkline--------5
+        function checkLine(i1,j1,i2,j2){
+            if(i1!==i2&&j1!==j2) return false;
+            if(i1===i2){
+                const [min,max]=[Math.min(j1,j2),Math.max(j1,j2)];
+                for(let j=min+1;j<max;j++){
+                    if(board[i1][j]!==0) return false;
+                }
+            }else{
+                const [min,max]=[Math.min(i1,i2),Math.max(i1,i2)];
+                for(let i=min+1;i<max;i++){
+                    if(board[i][j1]!==0) return false;
+                }
+            }
+            return true;
+        }
+        //check gấp đoạn-------6
+        function canConnect(i1,j1,i2,j2){
+            if(i1===i2&&j1===j2) return false;
+            if(board[i1][j1]!==board[i2][j2]) return false;
+            // đường thắng
+            if(checkLine(i1,j1,i2,j2)) return true;
+            // 2 đoạn
+            const point=[[i1,j2],[i2,j1]];
+            for(const [i,j] of point){
+                if(board[i][j]===0){
+                    if(checkLine(i1,j1,i,j)&&checkLine(i,j,i2,j2)) return true;
+                }
+            }
+            // 3 đoạn
+            for(let i=0;i<rows+2;i++){
+                if(board[i][j1]===0&&checkLine(i1,j1,x,j1)){
+                    if(board[i][j2]===0&&checkLine(i,j1,i,j2)&&checkLine(i,j2,i2,j2)){
+                        return true;
+                    }
+                }
+            }
+
+        }
+        // click----------7
+        $('#game').on('click', 'td',function (){
+            const i=parseInt($(this).attr('data-i'));
+            const j=parseInt($(this).attr('data-j'));
+            if(board[i][j]===0) return;
+            $(this).toggleClass('selected');
+            selected.push({i,j,el: this});
+            if(selected.length===2){
+                const a=selected[0];
+                const b=selected[1];
+                if(canConnect(a.i,a.j,b.i,b.j)){
+                    board[a.i][a.j]=0;
+                    board[b.i][b.j]=0;
+                    $(a.el).addClass('hidden').removeClass('selected');
+                    $(b.el).addClass('hidden').removeClass('selected');
+                }else{
+                    $(a.el).removeClass('selected');
+                    $(b.el)removeClass('selected');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>

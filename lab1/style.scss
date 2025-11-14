@@ -1,0 +1,554 @@
+$color-brown: #5c5042;
+$font-color: #baae96;
+$color-gray: #f9f9f9;
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#main{
+  width: 80%;
+  margin: 5% auto;
+
+  #hd {
+    background-image: url("../images/bg-header.jpg");
+    position: relative;
+    max-height: 400px;
+    height: 300px;
+    font-family: "Lucida Sans Unicode", sans-serif;
+
+    .hi-panel{
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 0;
+      left: 10%;
+
+      .rectangle {
+        position: relative;
+        border: 1px solid $color-brown;
+        background-color: $color-brown;
+        width: 60px;
+        height: 70px;
+
+        .hi-line{
+          font-family: "Brush Script MT";
+          color: $font-color;
+          position: absolute;
+          top: 50%;
+          bottom: 0;
+          left: 10px;
+        }
+      }
+
+      .triangle {
+        position: relative;
+        width: 0;
+        height: 0;
+        border-left: 30px solid transparent;
+        border-right: 30px solid transparent;
+        border-top: 15px solid $color-brown;
+      }
+    }
+
+    .info-name {
+      transform: translateY(70%);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: $color-brown;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      .job-name{
+
+        .job-line{
+          display: flex;
+          flex-direction: row;
+          padding: 5px 0;
+          border-top: 1px solid $color-brown;
+          border-bottom: 1px solid $color-brown;
+
+          .tri-left {
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-right: 6px solid $color-brown;
+            border-bottom: 12px solid transparent;
+          }
+
+          .jobs {
+            list-style: none;
+            display: flex;
+            flex-direction: row;
+            background-color: $color-brown;
+            justify-content: center;
+            align-items: center;
+            height: fit-content;
+            letter-spacing: 7px;
+
+            li{
+              padding: 0 20px;
+              color: $color-gray;
+              text-transform: uppercase;
+            }
+
+            .st{
+              border-left: 2px solid $color-gray;
+              border-right: 2px solid $color-gray;
+              line-height: 15px;
+            }
+          }
+
+          .tri-right {
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-left: 6px solid $color-brown;
+            border-bottom: 12px solid transparent;
+          }
+        }
+      }
+    }
+
+    #avatar{
+      position: absolute;
+      top: 50%;
+      left: 4.5%;
+      z-index: 9;
+      padding: 15px;
+      border-radius: 50%;
+      border: 2px solid $color-brown;
+      background-color: rgba(92, 80, 66, 0.2);
+
+      img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+
+    #left-panel {
+      width: 25%;
+      background-color: $color-brown;
+      color: whitesmoke;
+      position: relative;
+      font-family: "Lucida Sans Unicode", sans-serif;
+
+      #info-details {
+        margin-top: 40%;
+
+        .personal-details {
+          text-transform: uppercase;
+          padding: 0 30px 30px 30px;
+
+          .details {
+            display: flex;
+            list-style: none;
+            flex-direction: column;
+
+            li:first-child {
+              border-top: 2px solid $font-color;
+            }
+
+            li{
+              div{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                border-bottom: 2px solid $font-color;
+                padding: 5px 0;
+
+                p:first-child {
+                  color: $font-color;
+                }
+
+                p:last-child {
+                  text-transform: capitalize;
+                  color: $color-gray;
+                  text-align: right;
+                }
+
+                .email {
+                  text-transform: lowercase !important;
+                }
+
+                .address {
+                  text-align: right;
+                }
+              }
+            }
+          }
+
+          .social{
+            li{
+              div{
+                display: flex;
+                flex-direction: row;
+
+                a{
+                  text-decoration: none;
+                  color: $font-color;
+                  display: flex;
+                  flex-direction: row;
+
+                  i{
+                    margin-right: 20px;
+                  }
+
+                  .fa-brands {
+                    color: $color-brown;
+                    width: 25px;
+                    height: 25px;
+                    border-radius: 50%;
+                    background-color: $font-color;
+                    text-align: center;
+                    padding: 5px 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .shapes {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          gap: 5%;
+          margin: 10%;
+
+          .line {
+            width: 60px;
+            height: 2px;
+            background-color: $font-color;
+            transform: translateY(10px);
+          }
+
+          .lozenge {
+            width: 20px;
+            height: 20px;
+            border: 2px solid $font-color;
+            transform: rotate(45deg);
+          }
+        }
+
+        .reference-last{
+          margin-bottom: 15%;
+
+          .reference{
+            li{
+              div{
+                p:first-child{
+                  text-transform: uppercase;
+                  color: $font-color;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    #right-panel {
+      width: 75%;
+      background-color: $color-gray;
+      font-family: "Helvetica", sans-serif;
+
+      #profile {
+        display: flex;
+        flex-direction: column;
+        margin: 5%;
+
+        .profile-panel {
+          display: flex;
+          flex-direction: column;
+          margin: 3% 0;
+
+          p {
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 20px;
+            color: $color-brown;
+          }
+
+          .intro {
+            padding: 5px 0;
+            border-top: 2px solid $color-brown;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+
+            p {
+              text-transform: none;
+              font-weight: normal;
+            }
+
+            .skill-list {
+              list-style: none;
+              display: flex;
+              flex-direction: column;
+
+              .skill-items{
+                display: flex;
+                flex-direction: row;
+                padding: 10px 0;
+
+                .lozenge {
+                  width: 15px;
+                  height: 15px;
+                  border: 2px solid $color-brown;
+                  margin-right: 15px;
+                  transform: rotate(45deg);
+                }
+
+                p {
+                  color: $color-brown;
+                  transform: translateY(-2px);
+                }
+              }
+
+              .edu{
+                .lozenge {
+                  background-color: $color-brown;
+                  border: 2px solid $color-brown;
+                  width: 15px;
+                  height: 15px;
+                }
+
+                .edu-items {
+                  display: flex;
+                  flex-direction: row;
+                  flex-wrap: wrap;
+
+                  p:first-child {
+                    padding-right: 10px;
+                    text-transform: uppercase;
+                    border-right: 2px solid $color-brown;
+                  }
+
+                  p:nth-child(2) {
+                    padding-left: 10px;
+                  }
+
+                  p:last-child {
+                    width: 100%;
+                  }
+                }
+              }
+            }
+
+            .panel {
+              display: flex;
+              flex-direction: column;
+
+              ul {
+                display: flex;
+                flex-direction: column;
+
+                li {
+                  display: flex;
+                  flex-direction: row;
+                  margin: 10px 0;
+                  justify-content: space-between;
+
+                  p {
+                    text-transform: uppercase;
+                    font-size: 18px;
+                  }
+
+                  .contain-diamond {
+                    display: flex;
+                    flex-direction: row;
+                    margin-left: 15px;
+                    gap: 8px;
+
+                    .lozenge {
+                      width: 15px;
+                      height: 15px;
+                      border: 2px solid $color-brown;
+                      margin-right: 5px;
+                      border: none;
+                      transform: rotate(45deg);
+                    }
+                  }
+
+                  .d1, .d3, .d6 {
+                    .diamond1,
+                    .diamond2,
+                    .diamond3 {
+                      background-color: $color-brown;
+                    }
+
+                    .diamond4,
+                    .diamond5 {
+                      background-color: $font-color;
+                    }
+                  }
+
+                  .d2, .d4, .d7, .d8 {
+                    .diamond1,
+                    .diamond2,
+                    .diamond3,
+                    .diamond4 {
+                      background-color: $color-brown;
+                    }
+
+                    .diamond5 {
+                      background-color: $font-color;
+                    }
+                  }
+
+                  .d5, {
+                    .diamond1,
+                    .diamond2 {
+                      background-color: $color-brown;
+                    }
+
+                    .diamond3,
+                    .diamond4,
+                    .diamond5 {
+                      background-color: $font-color;
+                    }
+                  }
+
+                  .d9 {
+                    .diamond1,
+                    .diamond2,
+                    .diamond3,
+                    .diamond4,
+                    .diamond5 {
+                      background-color: $color-brown;
+                    }
+                  }
+                }
+              }
+            }
+
+            .work-list {
+              list-style: none;
+              width: 100%;
+              margin-top: 2%;
+              margin-bottom: 5%;
+
+              .work-items {
+                position: relative;
+                margin-top: 50px;
+                padding: 10px 0;
+
+                .lozenge {
+                  background-color: $color-brown;
+                  border: 2px solid $color-brown;
+                  width: 15px;
+                  height: 15px;
+                  position: absolute;
+                  top: 80%;
+                  transform: rotate(45deg);
+                }
+
+                .contain-work {
+                  position: relative;
+                  width: 100%;
+                  margin-top: 2%;
+
+                  .line-text {
+                    position: absolute;
+                  }
+
+                  .timeline {
+                    display: flex;
+                    flex-direction: row;
+                    top: -20px;
+                    left: 40px;
+
+                    p:last-child {
+                      padding-left: 30px;
+                      text-transform: uppercase;
+                      font-weight: bold;
+                    }
+                  }
+
+                  .vertical-line {
+                    width: 2px;
+                    height: 30px;
+                    background-color: $color-brown;
+                    position: absolute;
+                    left: 160px;
+                    top: -18px;
+                  }
+
+                  .line {
+                    width: 100%;
+                    background-color: $color-brown;
+                  }
+
+                  .place {
+                    display: flex;
+                    flex-direction: row;
+                    bottom: -40px;
+                    left: 40px;
+
+                    p {
+                      text-transform: uppercase;
+                    }
+
+                    p:first-child {
+                      padding-right: 5px;
+                      padding-bottom: 0;
+                      border-right: 2px solid $color-brown;
+                    }
+
+                    p:last-child {
+                      padding-left: 5px;
+                    }
+                  }
+                }
+              }
+
+              .work-items:first-child {
+                position: relative;
+                padding: 10px 0;
+                margin-top: 0;
+              }
+            }
+
+            .hobby {
+              list-style: none;
+              display: flex;
+              flex-direction: row;
+              margin-top: 15px;
+              gap: 3em;
+
+              li {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+                span {
+                  text-transform: uppercase;
+                  color: $color-brown;
+                  margin-top: 10px;
+                  font-size: 12px;
+                }
+
+                .fa-solid {
+                  color: $color-brown;
+                  font-size: 50px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

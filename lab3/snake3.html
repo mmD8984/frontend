@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Snake Game 3</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    table{
+      margin: auto;
+      border-collapse: collapse;
+    }
+    td{
+      width: 20px;
+      height: 20px;
+      border: 1px solid black;
+    }
+    .wall{
+      background-color: gray;
+    }
+    .snake{
+      background-color: green;
+    }
+    .food{
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+<h2 style="text-align: center">Điểm: <span id="score">0</span></h2>
+<table id="game"></table>
+<script>
+  var game = {list:[],way: "right", food: null, score: 0};
+  $(document).ready(function(){
+    // tạo bảng
+    for(let i=0;i<20;i++){
+      var tr=$('<tr>');
+      for(let j=0;j<20;j++){
+        var td=$('<td>');
+        td.addClass(i+'-'+j);
+        tr.append(td);
+      }
+      $('#game').append(tr);
+    }
+    //tạo tường
+    game.walls=[];
+    for(let i=3;i<17;i++){
+      let j=10;
+      $('.'+i+'-'+j).addClass('wall');
+      game.walls.push({i:i,j:j});
+    }
+    //tạo ngẫu nhiên con rắn
+    do{
+      var i=parseInt(Math.random()*20);
+      var j=parseInt(Math.random()*20);
+    }while (game.walls.some(l => l.i===i&&l.j===j));
+    game.list.push({i:i,j:j});
+    $('.'+i+'-'+j).addClass('snake');
+    // tạo mồi
+    createFood();
+    // phím di chuyển
+    $(document).keydown(function (e) {
+      let current = game.way;
+      switch (e.key) {
+        case "ArrowUp":
+          if((current!=="down")) game.way = "up";
+          break;
+        case "ArrowDown":
+          if((current!=="up")) game.way = "down";
+          break;
+        case "ArrowLeft":
+          if((current!=="right")) game.way = "left";
+          break;
+        case "ArrowRight":
+          if((current!=="left")) game.way = "right";
+          break;
+      }
+    });
+    // di chuyển
+    setInterval(function(){
+      var head =game.list[0];
+      var newHead={i:head.i, j:head.j};
+    // hướng di chuyển
+      switch (game.way){
+        case "up":
+          newHead.i--;
+          if(newHead.i<0) newHead.i=19;
+          break;
+        case "down":
+          newHead.i++;
+          if(newHead.i>19) newHead.i=0;
+          break;
+        case "left":
+          newHead.j--;
+          if(newHead.j<0) newHead.j=19;
+          break;
+        case "right":
+          newHead.j++;
+          if(newHead.j>19) newHead.j=0;
+          break;
+      }
+      // kiểm tra đụng tường
+      if(game.walls.some(w => w.i===newHead.i&&w.j===newHead.j)){
+        gameOver("Rắn đụng tường!");
+        return;
+      }
+      //ktra rắn đụng thân
+      for(const l of game.list){
+        if(l.i===newHead.i&&l.j===newHead.j){
+          gameOver("Rắn đụng thân!");
+          return;
+        }
+      }
+      // thêm đầu
+      game.list.unshift(newHead);
+      if(newHead.i===game.food.i&&newHead.j===game.food.j){
+        game.score++;
+        $('#score').text(game.score);
+        createFood();
+      }else{
+        // xóa đuôi
+        var tail = game.list.pop();
+        $('.'+tail.i+'-'+tail.j).removeClass("snake");
+      }
+      $('.'+newHead.i+'-'+newHead.j).addClass('snake');
+    },300);
+  });
+  function createFood(){
+    do{
+      var i=parseInt(Math.random()*20);
+      var j=parseInt(Math.random()*20);
+    }while ((game.list.some(l => l.i===i&&l.j===j))||(game.walls.some(w => w.i===i&&w.j===j)));
+    game.food={i:i,j:j};
+    $('.food').removeClass('food');
+    $('.'+i+'-'+j).addClass('food');
+  }
+  function gameOver(mess){
+    alert("GameOver!!!\n"+mess+ "\nĐiểm của bạn: "+game.score);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#main {
+  width: 80%;
+  margin: 5% auto;
+}
+#main #hd {
+  background-image: url("../images/bg-header.jpg");
+  position: relative;
+  max-height: 400px;
+  height: 300px;
+  font-family: "Lucida Sans Unicode", sans-serif;
+}
+#main #hd .hi-panel {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 10%;
+}
+#main #hd .hi-panel .rectangle {
+  position: relative;
+  border: 1px solid #5c5042;
+  background-color: #5c5042;
+  width: 60px;
+  height: 70px;
+}
+#main #hd .hi-panel .rectangle .hi-line {
+  font-family: "Brush Script MT";
+  color: #baae96;
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 10px;
+}
+#main #hd .hi-panel .triangle {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-top: 15px solid #5c5042;
+}
+#main #hd .info-name {
+  transform: translateY(70%);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #5c5042;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#main #hd .info-name .job-name .job-line {
+  display: flex;
+  flex-direction: row;
+  padding: 5px 0;
+  border-top: 1px solid #5c5042;
+  border-bottom: 1px solid #5c5042;
+}
+#main #hd .info-name .job-name .job-line .tri-left {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-right: 6px solid #5c5042;
+  border-bottom: 12px solid transparent;
+}
+#main #hd .info-name .job-name .job-line .jobs {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  background-color: #5c5042;
+  justify-content: center;
+  align-items: center;
+  height: fit-content;
+  letter-spacing: 7px;
+}
+#main #hd .info-name .job-name .job-line .jobs li {
+  padding: 0 20px;
+  color: #f9f9f9;
+  text-transform: uppercase;
+}
+#main #hd .info-name .job-name .job-line .jobs .st {
+  border-left: 2px solid #f9f9f9;
+  border-right: 2px solid #f9f9f9;
+  line-height: 15px;
+}
+#main #hd .info-name .job-name .job-line .tri-right {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-left: 6px solid #5c5042;
+  border-bottom: 12px solid transparent;
+}
+#main #hd #avatar {
+  position: absolute;
+  top: 50%;
+  left: 4.5%;
+  z-index: 9;
+  padding: 15px;
+  border-radius: 50%;
+  border: 2px solid #5c5042;
+  background-color: rgba(92, 80, 66, 0.2);
+}
+#main #hd #avatar img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
+#main .sidebar {
+  display: flex;
+  flex-direction: row;
+}
+#main .sidebar #left-panel {
+  width: 25%;
+  background-color: #5c5042;
+  color: whitesmoke;
+  position: relative;
+  font-family: "Lucida Sans Unicode", sans-serif;
+}
+#main .sidebar #left-panel #info-details {
+  margin-top: 40%;
+}
+#main .sidebar #left-panel #info-details .personal-details {
+  text-transform: uppercase;
+  padding: 0 30px 30px 30px;
+}
+#main .sidebar #left-panel #info-details .personal-details .details {
+  display: flex;
+  list-style: none;
+  flex-direction: column;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li:first-child {
+  border-top: 2px solid #baae96;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: 2px solid #baae96;
+  padding: 5px 0;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li div p:first-child {
+  color: #baae96;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li div p:last-child {
+  text-transform: capitalize;
+  color: #f9f9f9;
+  text-align: right;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li div .email {
+  text-transform: lowercase !important;
+}
+#main .sidebar #left-panel #info-details .personal-details .details li div .address {
+  text-align: right;
+}
+#main .sidebar #left-panel #info-details .personal-details .social li div {
+  display: flex;
+  flex-direction: row;
+}
+#main .sidebar #left-panel #info-details .personal-details .social li div a {
+  text-decoration: none;
+  color: #baae96;
+  display: flex;
+  flex-direction: row;
+}
+#main .sidebar #left-panel #info-details .personal-details .social li div a i {
+  margin-right: 20px;
+}
+#main .sidebar #left-panel #info-details .personal-details .social li div a .fa-brands {
+  color: #5c5042;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: #baae96;
+  text-align: center;
+  padding: 5px 0;
+}
+#main .sidebar #left-panel #info-details .shapes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 5%;
+  margin: 10%;
+}
+#main .sidebar #left-panel #info-details .shapes .line {
+  width: 60px;
+  height: 2px;
+  background-color: #baae96;
+  transform: translateY(10px);
+}
+#main .sidebar #left-panel #info-details .shapes .lozenge {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #baae96;
+  transform: rotate(45deg);
+}
+#main .sidebar #left-panel #info-details .reference-last {
+  margin-bottom: 15%;
+}
+#main .sidebar #left-panel #info-details .reference-last .reference li div p:first-child {
+  text-transform: uppercase;
+  color: #baae96;
+}
+#main .sidebar #right-panel {
+  width: 75%;
+  background-color: #f9f9f9;
+  font-family: "Helvetica", sans-serif;
+}
+#main .sidebar #right-panel #profile {
+  display: flex;
+  flex-direction: column;
+  margin: 5%;
+}
+#main .sidebar #right-panel #profile .profile-panel {
+  display: flex;
+  flex-direction: column;
+  margin: 3% 0;
+}
+#main .sidebar #right-panel #profile .profile-panel p {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 20px;
+  color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro {
+  padding: 5px 0;
+  border-top: 2px solid #5c5042;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro p {
+  text-transform: none;
+  font-weight: normal;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .skill-items {
+  display: flex;
+  flex-direction: row;
+  padding: 10px 0;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .skill-items .lozenge {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #5c5042;
+  margin-right: 15px;
+  transform: rotate(45deg);
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .skill-items p {
+  color: #5c5042;
+  transform: translateY(-2px);
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .edu .lozenge {
+  background-color: #5c5042;
+  border: 2px solid #5c5042;
+  width: 15px;
+  height: 15px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .edu .edu-items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .edu .edu-items p:first-child {
+  padding-right: 10px;
+  text-transform: uppercase;
+  border-right: 2px solid #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .edu .edu-items p:nth-child(2) {
+  padding-left: 10px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .skill-list .edu .edu-items p:last-child {
+  width: 100%;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel {
+  display: flex;
+  flex-direction: column;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul {
+  display: flex;
+  flex-direction: column;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li {
+  display: flex;
+  flex-direction: row;
+  margin: 10px 0;
+  justify-content: space-between;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li p {
+  text-transform: uppercase;
+  font-size: 18px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .contain-diamond {
+  display: flex;
+  flex-direction: row;
+  margin-left: 15px;
+  gap: 8px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .contain-diamond .lozenge {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #5c5042;
+  margin-right: 5px;
+  border: none;
+  transform: rotate(45deg);
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d1 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d1 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d1 .diamond3, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d3 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d3 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d3 .diamond3, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d6 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d6 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d6 .diamond3 {
+  background-color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d1 .diamond4,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d1 .diamond5, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d3 .diamond4,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d3 .diamond5, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d6 .diamond4,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d6 .diamond5 {
+  background-color: #baae96;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d2 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d2 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d2 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d2 .diamond4, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d4 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d4 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d4 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d4 .diamond4, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d7 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d7 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d7 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d7 .diamond4, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d8 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d8 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d8 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d8 .diamond4 {
+  background-color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d2 .diamond5, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d4 .diamond5, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d7 .diamond5, #main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d8 .diamond5 {
+  background-color: #baae96;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d5 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d5 .diamond2 {
+  background-color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d5 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d5 .diamond4,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d5 .diamond5 {
+  background-color: #baae96;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d9 .diamond1,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d9 .diamond2,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d9 .diamond3,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d9 .diamond4,
+#main .sidebar #right-panel #profile .profile-panel .intro .panel ul li .d9 .diamond5 {
+  background-color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list {
+  list-style: none;
+  width: 100%;
+  margin-top: 2%;
+  margin-bottom: 5%;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items {
+  position: relative;
+  margin-top: 50px;
+  padding: 10px 0;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .lozenge {
+  background-color: #5c5042;
+  border: 2px solid #5c5042;
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 80%;
+  transform: rotate(45deg);
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work {
+  position: relative;
+  width: 100%;
+  margin-top: 2%;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .line-text {
+  position: absolute;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .timeline {
+  display: flex;
+  flex-direction: row;
+  top: -20px;
+  left: 40px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .timeline p:last-child {
+  padding-left: 30px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .vertical-line {
+  width: 2px;
+  height: 30px;
+  background-color: #5c5042;
+  position: absolute;
+  left: 160px;
+  top: -18px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .line {
+  width: 100%;
+  background-color: #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .place {
+  display: flex;
+  flex-direction: row;
+  bottom: -40px;
+  left: 40px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .place p {
+  text-transform: uppercase;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .place p:first-child {
+  padding-right: 5px;
+  padding-bottom: 0;
+  border-right: 2px solid #5c5042;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items .contain-work .place p:last-child {
+  padding-left: 5px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .work-list .work-items:first-child {
+  position: relative;
+  padding: 10px 0;
+  margin-top: 0;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .hobby {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  margin-top: 15px;
+  gap: 3em;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .hobby li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .hobby li span {
+  text-transform: uppercase;
+  color: #5c5042;
+  margin-top: 10px;
+  font-size: 12px;
+}
+#main .sidebar #right-panel #profile .profile-panel .intro .hobby li .fa-solid {
+  color: #5c5042;
+  font-size: 50px;
+}
+
+/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,57 @@
+.main .sidebar .sidebar__main .sidebar__dashboard .sidebar__dashboard-icon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 1.2em;
+}
+
+body {
+  margin: 0;
+}
+
+.main {
+  display: flex;
+  height: 1080px;
+  font-family: "Montserrat", sans-serif;
+}
+.main .sidebar {
+  flex: 0 0 13%;
+  background-color: white;
+  padding: 10px;
+}
+.main .sidebar .sidebar__main {
+  padding: 10px;
+}
+.main .sidebar .sidebar__main .sidebar__logo {
+  display: none;
+}
+.main .sidebar .sidebar__main .sidebar__dashboard {
+  position: relative;
+  background-color: aqua;
+  border-radius: 5px;
+  padding: 10px;
+  color: black;
+  transition: all linear 0.5s;
+}
+.main .sidebar .sidebar__main .sidebar__dashboard .sidebar__dashboard-title {
+  text-align: center;
+}
+.main .sidebar .sidebar__main .sidebar__dashboard:hover {
+  padding-left: 20px;
+  background-color: black;
+  color: white;
+}
+.main .sidebar .sidebar__main .sidebar__analyst {
+  display: flex;
+}
+.main .sidebar .sidebar__main .sidebar__ecommerce {
+  display: flex;
+}
+.main .notification {
+  display: none;
+}
+.main .content {
+  flex: 1;
+}
+
+/*# sourceMappingURL=style.css.map */

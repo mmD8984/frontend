@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tetris Game 2</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        table{
+            margin: auto;
+            border-collapse: collapse;
+        }
+        td{
+            width: 25px;
+            height: 25px;
+            border: 1px solid black;
+        }
+        .block{
+            background-color: #00ccff;
+        }
+        .fixed{
+            background-color: #555555;
+        }
+    </style>
+</head>
+<body>
+<h2 style="text-align: center;">Điểm: <span id="score">0</span></h2>
+<table id="game"></table>
+<script>
+    let currentBlock;
+    let drop;
+    let score=0;
+    $(document).ready(function(){
+        //bảng chính-----------1
+        for(let i=0;i<20;i++){
+            var tr=$('<tr>');
+            for(let j=0;j<10;j++){
+                var td=$('<td>');
+                td.addClass(i+'-'+j);
+                tr.append(td);
+            }
+            $('#game').append(tr);
+        }
+        //------------4
+        currentBlock=ramdomBlock();
+        //--------6
+        drawBlock();
+        // sự kiện bàn phím-------13
+        $(document).keydown(function (e) {
+           switch (e.key) {
+               case "ArrowLeft":
+                   move(-1);
+                   break;
+               case "ArrowRight":
+                   move(+1);
+                   break;
+               case "ArrowDown":
+                   moveDown();
+                   break;
+               case "ArrowUp":
+                   rotateBlock()
+                   break;
+           }
+        });
+        //---------7
+        drop=setInterval(moveDown,300);
+    });
+    // tạo khối---------------2
+    function createBlock(type){
+        switch (type){
+            case 'O':
+                return [{i:0,j:4},{i:0,j:5},{i:1,j:4},{i:1,j:5}];
+            case 'I':
+                return [{i:0,j:3},{i:0,j:4},{i:0,j:5},{i:0,j:6}];
+            case 'L':
+                return [{i:0,j:4},{i:1,j:4},{i:2,j:4},{i:2,j:5}];
+            case 'T':
+                return [{i:0,j:4},{i:1,j:3},{i:1,j:4},{i:1,j:5}];
+            case 'Z':
+                return [{i:0,j:3},{i:0,j:4},{i:1,j:4},{i:1,j:5}];
+        }
+    }
+    // sinh khối ngẫu nhiên---------3
+    function ramdomBlock(){
+        const types=['O','I','L','T','Z'];
+        const type=types[parseInt(Math.random()*types.length)];
+        return createBlock(type);
+    }
+    //  vẽ khối---------5
+    function drawBlock(){
+        $('#game td').removeClass('block');
+        for(let b of currentBlock ){
+            $('.'+b.i+'-'+b.j).addClass('block');
+        }
+    }
+    // tự rơi-------8
+    function moveDown() {
+        if(collide()){
+            fixBlock();
+            delRow();
+            newBlock();
+        }else{
+            for (let cell of currentBlock) cell.i++;
+        }
+        drawBlock();
+    }
+    // ktra va chạm-------9
+    function collide() {
+        return currentBlock.some(b =>{
+           let nextI=b.i+1;
+           return nextI>=20 || $('.'+nextI+'-'+b.j).hasClass('fixed');
+        });
+    }
+    // fixed khối-----10
+    function fixBlock() {
+        for(let b of currentBlock){
+            $('.'+b.i+'-'+b.j).removeClass('block').addClass('fixed');
+        }
+    }
+    // xóa hàng đầy-----11
+    function delRow() {
+        for(let i=20-1;i>=0;i--){
+            let full=true;
+            for(let j=0;j<10;j++){
+                if(!$('.'+i+'-'+j).hasClass('fixed')){
+                    full=false;
+                    break;
+                }
+            }
+            if(full){
+                for(let j=0;j<10;j++){
+                    $('.'+i+'-'+j).removeClass('fixed');
+                }
+                for(let k=i-1;k>=0;k--){
+                    if($('.'+k+'-'+j).hasClass('fixed')){
+                        $('.'+k+'-'+j).removeClass('fixed');
+                        $('.'+k+1+'-'+j).addClass('fixed');
+                    }
+                }
+                score+=10;
+                $('#score').text(score);
+                i++;
+            }
+        }
+    }
+    // tạo khối mới-------12
+    function newBlock() {
+        currentBlock=ramdomBlock();
+        let lap=currentBlock.some(b => $('.'+b.i+'-'+b.j).hasClass('fixed'));
+        if(lap){
+            clearInterval(drop);
+            alert("GameOver!\nĐiểm: "+score);
+            return;
+        }
+    }
+    // di chuyển block-----14
+    function move(dir) {
+        let canMove=currentBlock.every(b =>{
+            let newJ=b.j+dir;
+            return newJ>=0&&newJ<10&&!$('.'+b.i+'-'+b.j).hasClass('fixed');
+        });
+        if(canMove){
+            for(let c of currentBlock) c.j+=dir;
+            drawBlock();
+        }
+    }
+    //xoay khối-----15
+    function rotateBlock() {
+        let c=currentBlock[0];
+        let xoayed=currentBlock.map(b =>{
+           let xi=b.i-c.i;
+           let xj=b.j-c.j;
+           return{i:c.i+xj,j:c.j-xi};
+        });
+        let canXoay=xoayed.every(c =>
+            c.i>=0 &&
+            c.i<20 &&
+            c.j>=0 &&
+            c.j<10 &&
+            !$('.'+c.i+'-'+c.j).hasClass("fixed"));
+        if(canXoay) {
+            currentBlock = xoayed;
+            drawBlock();
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pikachu Game (Giới hạn 1-5)</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    table {
+      margin: auto;
+      border-collapse: collapse;
+    }
+    td {
+      width: 25px;
+      height: 25px;
+      border: 1px solid black;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    td.selected {
+      background: yellow;
+    }
+    td.hidden {
+      background: white;
+      color: white;
+      border: none;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+<h3 style="text-align:center">Game Pikachu đơn giản (Giới hạn giá trị 1–5)</h3>
+<table id="game"></table>
+
+<script>
+  $(document).ready(function() {
+
+    const rows = 8;
+    const cols = 8;
+    let board = [];
+    let selected = [];
+
+    // ====== 1. TẠO MẢNG LOGIC (CÓ VIỀN 0) ======
+    for (let i = 0; i < rows + 2; i++) {
+      board[i] = [];
+      for (let j = 0; j < cols + 2; j++) {
+        board[i][j] = 0;
+      }
+    }
+
+    // ====== 2. TẠO GIÁ TRỊ NGẪU NHIÊN CHỈ TỪ 1 ĐẾN 5 ======
+    const total = rows * cols;
+    const values = [];
+    for (let k = 0; k < total; k++) {
+      const randomValue = Math.floor(Math.random() * 10) + 1; // 1–5
+      values.push(randomValue);
+    }
+
+    // Gán vào board (1..rows, 1..cols)
+    let idx = 0;
+    for (let i = 1; i <= rows; i++) {
+      for (let j = 1; j <= cols; j++) {
+        board[i][j] = values[idx++];
+      }
+    }
+
+    // ====== 3. HIỂN THỊ RA TABLE ======
+    const $table = $('#game');
+    for (let i = 1; i <= rows; i++) {
+      const $tr = $('<tr>');
+      for (let j = 1; j <= cols; j++) {
+        const $td = $('<td>')
+                .attr('data-i', i)
+                .attr('data-j', j)
+                .text(board[i][j]);
+        $tr.append($td);
+      }
+      $table.append($tr);
+    }
+
+    // ====== 4. HÀM KIỂM TRA ĐƯỜNG NỐI ======
+    function canConnect(i1, j1, i2, j2) {
+      if (i1 === i2 && j1 === j2) return false;
+      if (board[i1][j1] !== board[i2][j2]) return false;
+
+      if (checkLine(i1, j1, i2, j2)) return true;
+
+      const points = [
+        [i1, j2],
+        [i2, j1]
+      ];
+      for (const [x, y] of points) {
+        if (board[x][y] === 0) {
+          if (checkLine(i1, j1, x, y) && checkLine(x, y, i2, j2)) {
+            return true;
+          }
+        }
+      }
+
+      for (let x = 0; x < rows + 2; x++) {
+        if (board[x][j1] === 0 && checkLine(i1, j1, x, j1)) {
+          if (board[x][j2] === 0 && checkLine(x, j1, x, j2) && checkLine(x, j2, i2, j2)) {
+            return true;
+          }
+        }
+      }
+
+      for (let y = 0; y < cols + 2; y++) {
+        if (board[i1][y] === 0 && checkLine(i1, j1, i1, y)) {
+          if (board[i2][y] === 0 && checkLine(i1, y, i2, y) && checkLine(i2, y, i2, j2)) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    // ====== HÀM KIỂM TRA MỘT ĐOẠN ======
+    function checkLine(i1, j1, i2, j2) {
+      if (i1 !== i2 && j1 !== j2) return false;
+      if (i1 === i2) {
+        const [min, max] = [Math.min(j1, j2), Math.max(j1, j2)];
+        for (let y = min + 1; y < max; y++) {
+          if (board[i1][y] !== 0) return false;
+        }
+      } else {
+        const [min, max] = [Math.min(i1, i2), Math.max(i1, i2)];
+        for (let x = min + 1; x < max; x++) {
+          if (board[x][j1] !== 0) return false;
+        }
+      }
+      return true;
+    }
+
+    // ====== 5. XỬ LÝ CLICK ======
+    $('#game').on('click', 'td', function() {
+      const i = parseInt($(this).attr('data-i'));
+      const j = parseInt($(this).attr('data-j'));
+      if (board[i][j] === 0) return;
+
+      $(this).toggleClass('selected');
+      selected.push({i, j, el: this});
+
+      if (selected.length === 2) {
+        const a = selected[0];
+        const b = selected[1];
+
+        if (canConnect(a.i, a.j, b.i, b.j)) {
+          board[a.i][a.j] = 0;
+          board[b.i][b.j] = 0;
+          $(a.el).addClass('hidden').removeClass('selected');
+          $(b.el).addClass('hidden').removeClass('selected');
+        } else {
+          $(a.el).removeClass('selected');
+          $(b.el).removeClass('selected');
+        }
+
+        selected = [];
+      }
+    });
+
+  });
+</script>
+</body>
+</html>

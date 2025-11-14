@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tetris cơ bản</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      margin: 10px auto;
+    }
+    td {
+      width: 25px;
+      height: 25px;
+      border: 1px solid #333;
+    }
+    .block {
+      background: #00ccff;
+    }
+    .fixed {
+      background: #666;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div style="display: flex; justify-content: center; gap: 40px; align-items: flex-start;">
+  <div>
+    <h2>Điểm: <span id="score">0</span></h2>
+    <table id="game"></table>
+  </div>
+  <div>
+    <h2>Khối kế tiếp</h2>
+    <table id="next"></table>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+    const rows = 20;
+    const cols = 10;
+    let score = 0;
+    let currentBlock;
+    let nextBlock = randomBlock();
+    let drop;
+
+    // ====== Tạo bảng chính ======
+    for (let i = 0; i < rows; i++) {
+      let tr = $('<tr>');
+      for (let j = 0; j < cols; j++) {
+        tr.append(`<td class="cell ${i}-${j}"></td>`);
+      }
+      $('#game').append(tr);
+    }
+
+    // ====== Tạo bảng khối kế tiếp (5x5) ======
+    for (let i = 0; i < 5; i++) {
+      let tr = $('<tr>');
+      for (let j = 0; j < 5; j++) {
+        tr.append(`<td class="n-${i}-${j}"></td>`);
+      }
+      $('#next').append(tr);
+    }
+
+    // ====== Các dạng khối ======
+    function createBlock(type) {
+      switch (type) {
+        case 'O':
+          return [{i:0,j:4},{i:0,j:5},{i:1,j:4},{i:1,j:5}];
+        case 'I':
+          return [{i:0,j:3},{i:0,j:4},{i:0,j:5},{i:0,j:6}];
+        case 'L':
+          return [{i:0,j:4},{i:1,j:4},{i:2,j:4},{i:2,j:5}];
+        case 'T':
+          return [{i:0,j:4},{i:1,j:3},{i:1,j:4},{i:1,j:5}];
+        case 'Z':
+          return [{i:0,j:4},{i:0,j:5},{i:1,j:3},{i:1,j:4}];
+      }
+    }
+
+    // ====== Sinh khối ngẫu nhiên ======
+    function randomBlock() {
+      const types = ['O', 'I', 'L', 'T', 'Z'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      return createBlock(type);
+    }
+
+    // ====== Vẽ khối hiện tại ======
+    function drawBlock() {
+      $('#game td').removeClass('block');
+      for (let c of currentBlock) {
+        $(`.${c.i}-${c.j}`).addClass('block');
+      }
+    }
+
+    // ====== Vẽ khối kế tiếp ======
+    function drawNextBlock() {
+      $('#next td').removeClass('block');
+      for (let c of nextBlock) {
+        let i = c.i;
+        let j = c.j - 3; // dịch trái cho nằm giữa bảng nhỏ
+        if (i >= 0 && i < 5 && j >= 0 && j < 5) {
+          $(`.n-${i}-${j}`).addClass('block');
+        }
+      }
+    }
+
+    // ====== Kiểm tra va chạm xuống ======
+    function willCollide() {
+      return currentBlock.some(c => {
+        let nextI = c.i + 1;
+        return nextI >= rows || $(`.${nextI}-${c.j}`).hasClass('fixed');
+      });
+    }
+
+    // ====== Cố định khối xuống ======
+    function fixBlock() {
+      for (let c of currentBlock) {
+        $(`.${c.i}-${c.j}`).removeClass('block').addClass('fixed');
+      }
+    }
+
+    // ====== Xóa hàng đầy ======
+    function clearFullRows() {
+      for (let i = rows - 1; i >= 0; i--) {
+        let full = true;
+        for (let j = 0; j < cols; j++) {
+          if (!$(`.${i}-${j}`).hasClass('fixed')) {
+            full = false;
+            break;
+          }
+        }
+        if (full) {
+          for (let j = 0; j < cols; j++) {
+            $(`.${i}-${j}`).removeClass('fixed');
+          }
+          for (let k = i - 1; k >= 0; k--) {
+            for (let j = 0; j < cols; j++) {
+              if ($(`.${k}-${j}`).hasClass('fixed')) {
+                $(`.${k}-${j}`).removeClass('fixed');
+                $(`.${k+1}-${j}`).addClass('fixed');
+              }
+            }
+          }
+          score += 10;
+          $('#score').text(score);
+          i++;
+        }
+      }
+    }
+
+    // ====== Sinh khối mới ======
+    function newBlock() {
+      currentBlock = nextBlock;
+      nextBlock = randomBlock();
+      drawNextBlock();
+
+      // Kiểm tra trùng vị trí
+      let overlap = currentBlock.some(c => $(`.${c.i}-${c.j}`).hasClass('fixed'));
+      if (overlap) {
+        clearInterval(drop);
+        alert("Game Over!");
+        return;
+      }
+    }
+
+    // ====== Di chuyển xuống ======
+    function moveDown() {
+      if (willCollide()) {
+        fixBlock();
+        clearFullRows();
+        newBlock();
+      } else {
+        for (let c of currentBlock) c.i++;
+      }
+      drawBlock();
+    }
+
+    // ====== Di chuyển trái/phải ======
+    function moveHorizontal(dir) {
+      let canMove = currentBlock.every(c => {
+        let newJ = c.j + dir;
+        return newJ >= 0 && newJ < cols && !$(`.${c.i}-${newJ}`).hasClass('fixed');
+      });
+      if (canMove) {
+        for (let c of currentBlock) c.j += dir;
+        drawBlock();
+      }
+    }
+
+    // ====== Xoay khối ======
+    function rotateBlock() {
+      let pivot = currentBlock[0];
+      let rotated = currentBlock.map(c => {
+        let di = c.i - pivot.i;
+        let dj = c.j - pivot.j;
+        return {i: pivot.i + dj, j: pivot.j - di};
+      });
+
+      let canRotate = rotated.every(c =>
+              c.i >= 0 && c.i < rows && c.j >= 0 && c.j < cols && !$(`.${c.i}-${c.j}`).hasClass('fixed')
+      );
+
+      if (canRotate) {
+        currentBlock = rotated;
+        drawBlock();
+      }
+    }
+
+    // ====== Bắt sự kiện phím ======
+    $(document).keydown(function(e) {
+      if (e.keyCode === 37) moveHorizontal(-1);
+      else if (e.keyCode === 39) moveHorizontal(1);
+      else if (e.keyCode === 40) moveDown();
+      else if (e.keyCode === 38) rotateBlock();
+    });
+
+    // ====== Bắt đầu game ======
+    currentBlock = randomBlock();
+    drawBlock();
+    drawNextBlock();
+    drop = setInterval(moveDown, 500);
+  });
+</script>
+</body>
+</html>
